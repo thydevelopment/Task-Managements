@@ -173,13 +173,14 @@ const MyTask = () => {
                 taskData[field] = value;
             }
             await editTask(task._id, taskData);
-            await fetchTasks();
         } catch (error) {
             console.error('Failed to update task:', error);
         } finally {
             setUpdatingId(null);
         }
     };
+
+    const canUpdateTaskStatus = isProjectManager || isTeamMember;
 
     // Delete task
     const handleDelete = async (id) => {
@@ -596,21 +597,27 @@ const MyTask = () => {
 
                                             {/* Status */}
                                             <td className="px-5 py-4">
-                                                <select
-                                                    value={task.status || 'To Do'}
-                                                    disabled={updatingId === task._id}
-                                                    onChange={(e) =>
-                                                        handleTaskUpdate(
-                                                            task,
-                                                            'status',
-                                                            e.target.value
-                                                        )
-                                                    }
-                                                    className={`rounded-lg border-0 px-3 py-2 text-xs font-medium outline-none ${getStatusStyle(task.status)}`}>
-                                                    <option value="To Do">To Do</option>
-                                                    <option value="In Progress">In Progress</option>
-                                                    <option value="Completed">Completed</option>
-                                                </select>
+                                                {canUpdateTaskStatus ? (
+                                                    <select
+                                                        value={task.status || 'To Do'}
+                                                        disabled={updatingId === task._id}
+                                                        onChange={(e) =>
+                                                            handleTaskUpdate(
+                                                                task,
+                                                                'status',
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                        className={`rounded-lg border-0 px-3 py-2 text-xs font-medium outline-none ${getStatusStyle(task.status)}`}>
+                                                        <option value="To Do">To Do</option>
+                                                        <option value="In Progress">In Progress</option>
+                                                        <option value="Completed">Completed</option>
+                                                    </select>
+                                                ) : (
+                                                    <span className={`rounded-lg px-3 py-2 text-xs font-medium ${getStatusStyle(task.status)}`}>
+                                                        {task.status || 'To Do'}
+                                                    </span>
+                                                )}
                                             </td>
                                             <td className="px-5 py-4 text-gray-600">
                                                 {task.deadline

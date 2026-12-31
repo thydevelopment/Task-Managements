@@ -108,18 +108,6 @@ export const updateTask = asyncHandler(async (req, res) => {
 
     // Team Member can update status only
     if (req.user.role === "Team Member") {
-
-        const isAssigned = task.assignedTo.some(
-            member => member.toString() === req.user._id.toString()
-        );
-
-        if (!isAssigned) {
-            return res.status(403).json({
-                success: false,
-                message: "You are not assigned to this task."
-            });
-        }
-
         const fields = Object.keys(req.body);
 
         if (fields.length !== 1 || fields[0] !== "status" || !status) {

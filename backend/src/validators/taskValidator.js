@@ -41,7 +41,19 @@ const taskSchema = z.object({
 export const createTaskValidator = taskSchema;
 
 // UPDATE TASK VALIDATION
-export const updateTaskValidator = taskSchema.partial().refine(
+const taskUpdateSchema = taskSchema.extend({
+    description: z.string()
+        .trim()
+        .optional(),
+
+    priority: z.enum(["Low", "Medium", "High"])
+        .optional(),
+
+    status: z.enum(["To Do", "In Progress", "Completed"])
+        .optional()
+});
+
+export const updateTaskValidator = taskUpdateSchema.partial().refine(
     (data) => Object.keys(data).length > 0,
     {
         message: "Please provide at least one field to update"
