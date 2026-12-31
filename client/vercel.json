@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/V1/:path*", "destination": "https://final-project-5qmb.vercel.app/api/V1/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
